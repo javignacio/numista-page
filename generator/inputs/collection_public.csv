@@ -303,6 +303,7 @@ N# 5331,1,1944,1944,25 Centimes - Léopold III (BELGIE-BELGIQUE),Belgium,VG
 N# 1368,1,1964,1964,25 Centimes - Baudouin I (Dutch text),Belgium,VF
 N# 752,1,1953,1953,50 Centimes (Dutch text),Belgium,VF
 N# 752,1,1970,1970,50 Centimes (Dutch text),Belgium,XF
+N# 1107,1,1939,1939,1 Franc (BELGIQUE-BELGIE),Belgium,VF
 N# 1240,1,1943,1943,1 Franc - Léopold III (BELGIE-BELGIQUE),Belgium,VG
 N# 1240,1,1944,1944,1 Franc - Léopold III (BELGIE-BELGIQUE),Belgium,VG
 N# 1240,1,1945,1945,1 Franc - Léopold III (BELGIE-BELGIQUE),Belgium,VF
@@ -1263,6 +1264,7 @@ N# 1222,1,2012,2012,5 Jiao,"China, People's Republic of",VF
 N# 1222,1,2014,2014,5 Jiao,"China, People's Republic of",
 N# 1222,1,2017,2017,5 Jiao,"China, People's Republic of",AU
 N# 667,1,1997,1997,1 Yuan,"China, People's Republic of",AU
+N# 1588,1,2003,2003,1 Yuan,"China, People's Republic of",XF
 N# 295744,1,,,"Replica - 1 Yuan (Yuan Shikai ""Fat Man"" Dollar)","China, People's Republic of",
 N# 90058,1,,,Token - Incredible,"China, People's Republic of",
 N# 1575,1,1950,1950,10 Cents - George VI,Hong Kong,VF
@@ -1722,7 +1724,9 @@ N# 6,1,1961,1961,"1 Franc (Signature ""O. Roty"")",France,VF
 N# 6,1,1977,1977,"1 Franc (Signature ""O. Roty"")",France,XF
 N# 6,1,1978,1978,"1 Franc (Signature ""O. Roty"")",France,VF
 N# 12,1,1988,1988,1 Franc (Charles de Gaulle),France,XF
+N# 14,1,1992,1992,1 Franc (French Republic),France,AU
 N# 7,1,1981,1981,2 Francs,France,XF
+N# 17,1,1993,1993,2 Francs (Jean Moulin),France,VF
 N# 8,1,1978,1978,"5 Francs (signature ""O. Roty"")",France,XF
 N# 21,1,1989,1989,5 Francs (Eiffel Tower),France,UNC
 N# 683,1,1977,1977,10 Francs,France,XF
@@ -2046,6 +2050,7 @@ N# 13490,1,5723,1963,1 Lira,Israel,XF
 N# 1726,1,5733,1973,1 Lira,Israel,AU
 N# 1727,1,5741,1981,10 New Agorot,Israel,AU
 N# 1725,1,5741,1981,1 Sheqel,Israel,VF
+N# 1717,1,5746,1986,1 Agora,Israel,XF
 N# 1715,1,5746,1986,10 Agorot,Israel,
 N# 1715,1,5755,1995,10 Agorot,Israel,XF
 N# 1715,1,5761,2001,10 Agorot,Israel,VF
@@ -2149,6 +2154,7 @@ N# 1538,1,1993,1993,5 Tyin,Kazakhstan,AU
 N# 6209,1,2000,2000,20 Tenge (non-magnetic),Kazakhstan,XF
 N# 6209,1,2002,2002,20 Tenge (non-magnetic),Kazakhstan,VF
 N# 6209,1,2011,2011,20 Tenge (non-magnetic),Kazakhstan,XF
+N# 2638,1,1971,1971,5 Cents (With legend),Kenya,VF
 N# 2635,1,1971,1971,10 Cents (With legend),Kenya,XF
 N# 2640,1,1966,1966,50 Cents (Without legend),Kenya,VF
 N# 2641,1,1980,1980,50 Cents (Copper-nickel),Kenya,XF
@@ -2171,6 +2177,7 @@ N# 3881,1,2007,2007,1 Santims,Latvia,VF
 N# 1971,1,2006,2006,2 Santimi,Latvia,XF
 N# 1971,1,2009,2009,2 Santimi,Latvia,XF
 N# 3739,1,2007,2007,5 Santimi,Latvia,AU
+N# 3882,1,2008,2008,10 Santimu,Latvia,VF
 N# 3199,1,2003,2003,500 Līrah / Livres (without latent image),Lebanon,XF
 N# 31016,1,1992,1992,1 Sente (Magnetic),Lesotho,AU
 N# 4769,1,1961,1961,1 Cent,Liberia,XF
@@ -2516,6 +2523,7 @@ N# 3034,1,1993,1993,¼ Balboa,Panama,XF
 N# 3452,1,2003,2003,25 Centésimos (Ruins of Old Panama),Panama,XF
 N# 9793,1,2008,2008,¼ Balboa (Children's Hospital),Panama,AU
 N# 9555,1,2008,2008,½ Balboa,Panama,AU
+N# 77205,1,2015,2015,½ Balboa (Convent of Saint Joseph),Panama,XF
 N# 23694,1,2018,2018,1 Balboa,Panama,AU
 N# 3362,1,2002,2002,2 Toea - Elizabeth II (Scorpion Fish),Papua New Guinea,AU
 N# 5147,1,1953,1953,10 Céntimos,Paraguay,VF
@@ -2574,6 +2582,7 @@ N# 18454,1,1981,1981,1 Sol de Oro (small Type; with mintmark),Peru,VF
 N# 574,1,1977,1977,5 Soles de Oro,Peru,AU
 N# 933,1,1979,1979,5 Soles de Oro,Peru,AU
 N# 933,1,1980,1980,5 Soles de Oro,Peru,VF
+N# 5894,1,1969,1969,10 Soles de Oro,Peru,VF
 N# 992,1,1980,1980,10 Soles de Oro,Peru,XF
 N# 5358,1,1984,1984,10 Soles de Oro (Admiral Grau),Peru,XF
 N# 3265,1,1979,1979,50 Soles de Oro,Peru,VF
@@ -2815,6 +2824,7 @@ N# 1669,1,1990,1990,10 Cents (ribbon upwards),Singapore,
 N# 1674,1,1993,1993,10 Cents (ribbon downwards),Singapore,XF
 N# 42895,1,2017,2017,10 Cents,Singapore,AU
 N# 975,1,1967,1967,20 Cents,Singapore,XF
+N# 1668,1,1988,1988,20 Cents (ribbon upwards),Singapore,VF
 N# 1666,1,1985,1985,50 Cents (ribbon upwards; reeded edge),Singapore,VF
 N# 42897,1,2015,2015,50 Cents,Singapore,AU
 N# 1663,1,1988,1988,1 Dollar (ribbon upwards),Singapore,VF
@@ -2831,6 +2841,7 @@ N# 7469,1,1955,1955,¼ Penny - Elizabeth II (1st portrait),South Africa,XF
 N# 1794,1,1975,1975,1 Cent (SUID-AFRIKA - SOUTH AFRICA),South Africa,XF
 N# 835,1,1993,1993,1 Cent (SOUTH AFRICA - SUID-AFRIKA),South Africa,VF
 N# 2480,1,1999,1999,1 Cent (ISEWULA AFRIKA),South Africa,XF
+N# 2882,1,1976,1976,2 Cents (Jacobus J. Fouché),South Africa,F
 N# 1774,1,1991,1991,2 Cents (SUID-AFRIKA - SOUTH AFRICA),South Africa,XF
 N# 14734,1,1968,1968,5 Cents (Charles Swart; Afrikaans Legend - SUID-AFRIKA),South Africa,VF
 N# 834,1,1994,1994,5 Cents (SOUTH AFRICA - SUID-AFRIKA),South Africa,XF
@@ -3060,6 +3071,7 @@ N# 88651,1,2016,2016,5 Kronor - Carl XVI Gustaf,Sweden,AU
 N# 2750,1,1991,1991,10 Kronor - Carl XVI Gustaf,Sweden,
 N# 2750,1,1992,1992,10 Kronor - Carl XVI Gustaf,Sweden,AU
 N# 2750,1,1995,1995,10 Kronor - Carl XVI Gustaf,Sweden,VF
+N# 6926,1,2003,2003,10 Kronor - Carl XVI Gustaf,Sweden,F
 N# 163,1,1958,1958,1 Rappen (wheat spike),Switzerland,VF
 N# 163,1,1982,1982,1 Rappen (wheat spike),Switzerland,VF
 N# 167,1,1850,1850,5 Rappen (Coat of arms),Switzerland,VF
@@ -3115,10 +3127,13 @@ N# 1106,1,2538,1995,1 Baht - Rama IX (Non-magnetic),Thailand,VF
 N# 1106,1,2547,2004,1 Baht - Rama IX (Non-magnetic),Thailand,
 N# 1106,1,2549,2006,1 Baht - Rama IX (Non-magnetic),Thailand,F
 N# 9226,1,2555,2012,1 Baht - Rama IX (Magnetic),Thailand,AU
+N# 138316,1,2561,2018,1 Baht - Rama X (1st portrait),Thailand,AU
+N# 7234,1,2556,2013,2 Baht - Rama IX,Thailand,AU
 N# 1640,1,2544,2001,5 Baht - Rama IX (heavy type),Thailand,XF
 N# 1640,1,2547,2004,5 Baht - Rama IX (heavy type),Thailand,XF
 N# 7236,1,2555,2012,5 Baht - Rama IX (light type),Thailand,XF
 N# 1643,1,2537,1994,10 Baht - Rama IX,Thailand,AU
+N# 8761,1,2550,2007,10 Baht - Rama IX (World University Games),Thailand,XF
 N# 6196,1,2003,2003,1 Centavo,Timor-Leste,AU
 N# 8011,1,1967,1967,10 Seniti - Salote Tupou III,Tonga,XF
 N# 102792,1,2013,2013,⅒ Escalin,Tortuga Island,AU
@@ -3715,6 +3730,7 @@ N# 612,1,2000,2000,"¼ Dollar ""Washington Quarter"" (New Hampshire)",United Sta
 N# 639,1,2006,2006,"¼ Dollar ""Washington Quarter"" (Nevada)",United States,AU
 N# 641,1,2006,2006,"¼ Dollar ""Washington Quarter"" (Colorado)",United States,AU
 N# 642,1,2006,2006,"¼ Dollar ""Washington Quarter"" (North Dakota)",United States,AU
+N# 643,1,2006,2006,"¼ Dollar ""Washington Quarter"" (South Dakota)",United States,XF
 N# 651,1,2008,2008,"¼ Dollar ""Washington Quarter"" (Arizona)",United States,AU
 N# 652,1,2008,2008,"¼ Dollar ""Washington Quarter"" (Alaska)",United States,AU
 N# 32172,1,2012,2012,"¼ Dollar ""Washington Quarter"" (Chaco Culture National Historical Park, New Mexico)",United States,XF
