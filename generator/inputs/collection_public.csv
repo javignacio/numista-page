@@ -1262,6 +1262,7 @@ N# 1163,1,1995,1995,5 Jiao,"China, People's Republic of",XF
 N# 1163,1,2001,2001,5 Jiao,"China, People's Republic of",VF
 N# 1222,1,2012,2012,5 Jiao,"China, People's Republic of",VF
 N# 1222,1,2014,2014,5 Jiao,"China, People's Republic of",
+N# 1222,1,2015,2015,5 Jiao,"China, People's Republic of",VF
 N# 1222,1,2017,2017,5 Jiao,"China, People's Republic of",AU
 N# 667,1,1997,1997,1 Yuan,"China, People's Republic of",AU
 N# 1588,1,2003,2003,1 Yuan,"China, People's Republic of",XF
@@ -2131,26 +2132,45 @@ N# 4964,1,16,1941,1 Sen - Shōwa (Heavy type),Japan,VF
 N# 4964,1,17,1942,1 Sen - Shōwa (Heavy type),Japan,G
 N# 5435,1,12,1923,10 Sen - Taishō,Japan,F
 N# 5438,1,16,1941,10 Sen - Shōwa,Japan,XF
+N# 10628,1,22,1947,50 Sen - Shōwa,Japan,AU
+N# 10628,1,23,1948,50 Sen - Shōwa,Japan,AU
 N# 5437,1,25,1950,1 Yen - Shōwa,Japan,XF
 N# 1590,1,38,1963,1 Yen - Shōwa,Japan,VG
 N# 1590,1,39,1964,1 Yen - Shōwa,Japan,VG
+N# 1590,1,41,1966,1 Yen - Shōwa,Japan,VF
 N# 1590,1,42,1967,1 Yen - Shōwa,Japan,
 N# 1590,1,45,1970,1 Yen - Shōwa,Japan,F
+N# 1590,1,49,1974,1 Yen - Shōwa,Japan,VF
 N# 1590,1,51,1976,1 Yen - Shōwa,Japan,VF
-N# 1590,1,56,1981,1 Yen - Shōwa,Japan,
+N# 1590,1,56,1981,1 Yen - Shōwa,Japan,VF
+N# 1590,1,58,1983,1 Yen - Shōwa,Japan,VF
 N# 983,1,5,1993,1 Yen - Heisei,Japan,XF
 N# 929,1,51,1976,5 Yen - Shōwa (Gothic style),Japan,AU
 N# 929,1,53,1978,5 Yen - Shōwa (Gothic style),Japan,
+N# 922,1,45,1970,10 Yen - Shōwa (Smooth edge),Japan,VF
 N# 922,1,52,1977,10 Yen - Shōwa (Smooth edge),Japan,
 N# 922,1,53,1978,10 Yen - Shōwa (Smooth edge),Japan,XF
+N# 922,1,63,1988,10 Yen - Shōwa (Smooth edge),Japan,VF
+N# 3047,1,13,2001,10 Yen - Heisei,Japan,VF
 N# 3047,1,14,2002,10 Yen - Heisei,Japan,
+N# 3047,1,22,2010,10 Yen - Heisei,Japan,VF
 N# 3047,1,29,2017,10 Yen - Heisei,Japan,AU
+N# 3047,1,30,2018,10 Yen - Heisei,Japan,XF
+N# 3047,1,31,2019,10 Yen - Heisei,Japan,VF
+N# 1026,1,43,1968,50 Yen - Shōwa,Japan,VF
+N# 1026,1,50,1975,50 Yen - Shōwa,Japan,XF
 N# 2120,1,1,1989,50 Yen - Heisei,Japan,AU
+N# 2120,1,3,1991,50 Yen - Heisei,Japan,VF
 N# 2120,1,16,2004,50 Yen - Heisei,Japan,XF
 N# 6026,1,47,1972,100 Yen - Shōwa (Olympics),Japan,AU
+N# 2121,1,4,1992,100 Yen - Heisei,Japan,VF
 N# 2121,1,8,1996,100 Yen - Heisei,Japan,
 N# 2121,1,25,2013,100 Yen - Heisei,Japan,AU
+N# 2122,1,21,2009,500 Yen - Heisei,Japan,XF
+N# 283986,1,8,2026,500 Yen - Reiwa,Japan,AU
 N# 168766,1,2002,2002,Token - Naruto (Uzumaki Naruto),Japan,XF
+N# 99533,1,1985,1985,Mint Token,Japan,AU
+N# 99429,1,1993,1993,Japan Mint Set Token (Year of the Rooster),Japan,AU
 N# 7563,1,1395,1975,½ Qirsh / 5 Fils - Hussein,Jordan,VG
 N# 1734,1,1416,1996,10 Qirsh / Piastres - Hussein,Jordan,AU
 N# 1538,1,1993,1993,5 Tyin,Kazakhstan,AU
@@ -2860,10 +2880,12 @@ N# 75788,1,2014,2014,2 Rand (Union Buildings),South Africa,AU
 N# 2234,1,1994,1994,5 Rand (SOUTH AFRICA - SUID-AFRIKA),South Africa,AU
 N# 3537,1,1968,1968,5 Won,South Korea,VF
 N# 2796,1,1978,1978,10 Won,South Korea,XF
+N# 978,1,2001,2001,10 Won,South Korea,VF
 N# 1654,1,2014,2014,10 Won,South Korea,AU
 N# 1654,1,2014,2014,10 Won,South Korea,XF
 N# 1653,1,2000,2000,50 Won,South Korea,XF
 N# 1037,1,1979,1979,100 Won,South Korea,AU
+N# 1037,1,1980,1980,100 Won,South Korea,XF
 N# 1052,1,1991,1991,100 Won,South Korea,AU
 N# 1652,1,2006,2006,500 Won,South Korea,XF
 N# 18168,1,1817,1817,8 Maravedis - Ferdinand VII (Jubia; 1st portrait),Spain,VG
@@ -3644,7 +3666,7 @@ N# 10574,1,1997,1997,2 Pounds - Elizabeth II (3rd portrait; Technology),United K
 N# 1324,1,2000,2000,2 Pounds - Elizabeth II (4th portrait; Technology),United Kingdom,AU
 N# 10596,1,1999,1999,2 Pounds - Elizabeth II (4th portrait; Rugby World Cup),United Kingdom,XF
 N# 70398,1,2016,2016,2 Pounds - Elizabeth II (5th portrait; Britannia),United Kingdom,XF
-N# 381573,1,2026,2026,2 Pounds - Charles III (English Rose),United Kingdom,UNC
+N# 381573,1,2026,2026,2 Pounds - Charles III (National flowers),United Kingdom,UNC
 N# 13622,1,1997,1997,5 Pounds - Elizabeth II (Golden Wedding),United Kingdom,UNC
 N# 226269,1,1902,1902,Medalet - Edward VII and Alexandra (Coronation; Barratt and Co.),United Kingdom,F
 N# 31163,1,1990,1990,Medalet - FIFA World Cup 1990 (Belgium),United Kingdom,
