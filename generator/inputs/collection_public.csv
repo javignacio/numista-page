@@ -1160,6 +1160,7 @@ N# 2834,1,2023,2023,50 Pesos (non-magnetic),Chile,AU
 N# 2834,1,2023,2023,50 Pesos (non-magnetic),Chile,AU
 N# 2834,1,2024,2024,50 Pesos (non-magnetic),Chile,AU
 N# 2834,3,2024,2024,50 Pesos (non-magnetic),Chile,AU
+N# 621763,1,2026,2026,50 Pesos (magnetic),Chile,AU
 N# 2302,1,1981,1981,100 Pesos,Chile,XF
 N# 2302,1,1984,1984,100 Pesos,Chile,XF
 N# 2302,1,1984,1984,100 Pesos,Chile,XF
@@ -1212,6 +1213,7 @@ N# 2845,1,2022,2022,100 Pesos,Chile,XF
 N# 2845,1,2023,2023,100 Pesos,Chile,AU
 N# 2845,2,2023,2023,100 Pesos,Chile,AU
 N# 2845,1,2026,2026,100 Pesos,Chile,AU
+N# 2845,2,2026,2026,100 Pesos,Chile,AU
 N# 474034,1,2025,2025,100 Pesos (100 Years of the Central Bank of Chile),Chile,AU
 N# 474034,1,2025,2025,100 Pesos (100 Years of the Central Bank of Chile),Chile,AU
 N# 474034,1,2025,2025,100 Pesos (100 Years of the Central Bank of Chile),Chile,AU
@@ -1612,7 +1614,7 @@ N# 4820,1,1293,1904,5⁄10 Qirsh - Abdul Hamid II,Egypt,F
 N# 21776,1,1293,1901,1 Qirsh - Abdul Hamid II,Egypt,XF
 N# 9317,1,1357,1938,1 Millieme - Farouk,Egypt,VF
 N# 1273,1,1335,1917,5 Milliemes - Hussein Kamel,Egypt,VG
-N# 1824,1,1395,1975,5 Milliemes (IWY),Egypt,XF
+N# 1824,1,1395,1975,5 Milliemes (FAO) (IWY),Egypt,XF
 N# 4825,1,1360,1941,10 Milliemes - Farouk,Egypt,XF
 N# 3325,1,1386,1967,10 Milliemes,Egypt,VG
 N# 1819,1,1393,1973,10 Milliemes,Egypt,XF
@@ -2663,7 +2665,7 @@ N# 136690,1,2018,2018,1 Sol (Andean Tapir),Peru,XF
 N# 266476,1,2020,2020,1 Sol (Heroínas Toledo),Peru,XF
 N# 311035,1,2021,2021,1 Sol (Toribio Rodríguez de Mendoza),Peru,XF
 N# 379059,1,2023,2023,1 Sol (José De La Mar y Cortázar),Peru,XF
-N# 438061,1,2024,2024,1 Sol (Pre-Columbian Ceramics - Formative Period),Peru,XF
+N# 438061,1,2024,2024,1 Sol (Pre-Columbian Ceramics - Período Formativo),Peru,XF
 N# 3004,1,1995,1995,2 Nuevos Soles (1st type),Peru,VF
 N# 3004,1,2007,2007,2 Nuevos Soles (1st type),Peru,XF
 N# 19072,1,2011,2011,2 Nuevos Soles (2nd type),Peru,AU
