@@ -353,8 +353,6 @@ UK_PENNY_DATE_RUNS_CSV_PATH = "inputs/uk_penny_date_runs.csv"
 MISSING_OWNED_COIN_YEARS = {
 	1327: {1996},  # 50 000 Lira
 	871: {1912},   # 1/2 Penny
-	2625: {1978},  # 25 Céntimos
-	2973: {1989},  # 1 Bolívar
 	5224: {1940},  # 1 Centavo
 }
 
