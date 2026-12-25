@@ -17,7 +17,6 @@ N# 68390,1,2014,2014,10 Euro Cents,Andorra,AU
 N# 2933,1,1968,1968,2.50 Escudos,Angola,VF
 N# 5224,1,1939,1939,1 Centavo,Argentina,XF
 N# 5224,1,1940,1940,1 Centavo,Argentina,VF
-N# 5224,1,1940,1940,1 Centavo,Argentina,VF
 N# 3239,1,1939,1939,2 Centavos,Argentina,AU
 N# 3239,1,1946,1946,2 Centavos,Argentina,VF
 N# 3240,1,1924,1924,5 Centavos,Argentina,F
@@ -146,6 +145,7 @@ N# 3256,3,1992,1992,25 Centavos,Argentina,XF
 N# 3256,1,2009,2009,25 Centavos,Argentina,AU
 N# 3256,1,2010,2010,25 Centavos,Argentina,
 N# 2216,1,1993,1993,25 Centavos,Argentina,XF
+N# 2216,1,1993,1993,25 Centavos,Argentina,VF
 N# 2216,3,1994,1994,25 Centavos,Argentina,
 N# 2216,2,1996,1996,25 Centavos,Argentina,
 N# 2297,1,1992,1992,50 Centavos,Argentina,
@@ -435,6 +435,7 @@ N# 2832,1,1997,1997,1 Centavo,Brazil,XF
 N# 4049,1,2001,2001,1 Centavo (Cabral),Brazil,
 N# 4049,1,2002,2002,1 Centavo (Cabral),Brazil,XF
 N# 1104,1,1994,1994,5 Centavos,Brazil,XF
+N# 1104,1,1994,1994,5 Centavos,Brazil,VF
 N# 1104,1,1994,1994,5 Centavos,Brazil,F
 N# 1049,1,2002,2002,5 Centavos (Tiradentes),Brazil,XF
 N# 1049,1,2006,2006,5 Centavos (Tiradentes),Brazil,
@@ -2158,7 +2159,6 @@ N# 3047,1,14,2002,10 Yen - Heisei,Japan,
 N# 3047,1,22,2010,10 Yen - Heisei,Japan,VF
 N# 3047,1,29,2017,10 Yen - Heisei,Japan,AU
 N# 3047,1,30,2018,10 Yen - Heisei,Japan,XF
-N# 3047,1,31,2019,10 Yen - Heisei,Japan,VF
 N# 1026,1,43,1968,50 Yen - Shōwa,Japan,VF
 N# 1026,1,50,1975,50 Yen - Shōwa,Japan,XF
 N# 2120,1,1,1989,50 Yen - Heisei,Japan,AU
@@ -2630,7 +2630,8 @@ N# 2446,1,2012,2012,10 Céntimos (Without braille),Peru,XF
 N# 2446,1,2014,2014,10 Céntimos (Without braille),Peru,
 N# 2446,1,2016,2016,10 Céntimos (Without braille),Peru,AU
 N# 2446,1,2018,2018,10 Céntimos (Without braille),Peru,XF
-N# 2446,3,2024,2024,10 Céntimos (Without braille),Peru,
+N# 2446,2,2024,2024,10 Céntimos (Without braille),Peru,AU
+N# 2446,1,2024,2024,10 Céntimos (Without braille),Peru,XF
 N# 2446,1,2025,2025,10 Céntimos (Without braille),Peru,AU
 N# 324410,1,1991,1991,20 Céntimos (With braille),Peru,XF
 N# 5422,1,2016,2016,20 Céntimos (Without braille),Peru,VF
@@ -2650,7 +2651,7 @@ N# 324407,1,1994,1994,1 Nuevo Sol (1st type; with braille),Peru,VF
 N# 2443,2,2003,2003,1 Nuevo Sol (1st type; without braille),Peru,VF
 N# 2443,1,2004,2004,1 Nuevo Sol (1st type; without braille),Peru,
 N# 2443,1,2005,2005,1 Nuevo Sol (1st type; without braille),Peru,VF
-N# 2443,1,2007,2007,1 Nuevo Sol (1st type; without braille),Peru,
+N# 2443,2,2007,2007,1 Nuevo Sol (1st type; without braille),Peru,VF
 N# 37083,1,2013,2013,1 Nuevo Sol (2nd type),Peru,XF
 N# 37083,2,2014,2014,1 Nuevo Sol (2nd type),Peru,VF
 N# 37083,3,2015,2015,1 Nuevo Sol (2nd type),Peru,VF
@@ -3178,6 +3179,7 @@ N# 1159,1,1976,1976,25 Cents (Non-Magnetic),Trinidad and Tobago,XF
 N# 1159,1,1983,1983,25 Cents (Non-Magnetic),Trinidad and Tobago,VF
 N# 822,1,1960,1960,5 Millimes,Tunisia,F
 N# 825,1,1380,1960,100 Millimes (non-magnetic),Tunisia,XF
+N# 825,1,1380,1960,100 Millimes (non-magnetic),Tunisia,VF
 N# 1202,1,1418,1997,½ Dinar,Tunisia,VF
 N# 1204,1,1976,1976,1 Dinar (Habib Bourguiba),Tunisia,F
 N# 1205,1,1990,1990,1 Dinar (Country map),Tunisia,VF
@@ -3288,7 +3290,6 @@ N# 4576,1,,,½ Penny - Victoria (3rd portrait),United Kingdom,G
 N# 1867,1,1903,1903,½ Penny - Edward VII,United Kingdom,VF
 N# 1867,1,1907,1907,½ Penny - Edward VII,United Kingdom,VG
 N# 871,1,1911,1911,½ Penny - George V (1st portrait),United Kingdom,VF
-N# 871,1,1912,1912,½ Penny - George V (1st portrait),United Kingdom,F
 N# 871,1,1913,1913,½ Penny - George V (1st portrait),United Kingdom,VG
 N# 871,1,1914,1914,½ Penny - George V (1st portrait),United Kingdom,G
 N# 871,1,1916,1916,½ Penny - George V (1st portrait),United Kingdom,VF
@@ -3589,7 +3590,7 @@ N# 875,2,1990,1990,5 Pence - Elizabeth II (3rd portrait; small type),United King
 N# 875,1,1991,1991,5 Pence - Elizabeth II (3rd portrait; small type),United Kingdom,XF
 N# 875,1,1991,1991,5 Pence - Elizabeth II (3rd portrait; small type),United Kingdom,VF
 N# 875,1,1992,1992,5 Pence - Elizabeth II (3rd portrait; small type),United Kingdom,
-N# 875,1,1995,1995,5 Pence - Elizabeth II (3rd portrait; small type),United Kingdom,VF
+N# 875,1,1996,1996,5 Pence - Elizabeth II (3rd portrait; small type),United Kingdom,VF
 N# 875,1,1996,1996,5 Pence - Elizabeth II (3rd portrait; small type),United Kingdom,F
 N# 876,1,2003,2003,5 Pence - Elizabeth II (4th portrait; Crowned Thistle),United Kingdom,
 N# 876,1,2005,2005,5 Pence - Elizabeth II (4th portrait; Crowned Thistle),United Kingdom,VF
