@@ -350,10 +350,10 @@ UK_PENNY_DATE_RUNS_CSV_PATH = "inputs/uk_penny_date_runs.csv"
 # Coins recorded in the collection but currently not physically located.
 # This public flag is separate from Numista's private comments and is keyed by
 # type and Gregorian year so other years of the same type remain unaffected.
+# Values are display labels, including the issue mark when applicable.
 MISSING_OWNED_COIN_YEARS = {
-	1327: {1996},  # 50 000 Lira
-	871: {1912},   # 1/2 Penny
-	5224: {1940},  # 1 Centavo
+	1327: {1996: "1996"},  # 50 000 Lira
+	2750: {1995: "1995 B"},  # 10 Kronor
 }
 
 # Header coin image: N#34945, Chile 20 Pesos gold.
@@ -1116,7 +1116,7 @@ def build_card_badges(r: dict, mode: str) -> str:
 	else:
 		missing_years = r.get("missing_owned_years") or []
 		if missing_years:
-			label = compact_int_list(missing_years)
+			label = r.get("missing_owned_year_label") or compact_int_list(missing_years)
 			badges.append(f"<span class='badge badge-missing-owned' title='Owned, but currently not physically located'>Not found: {html_escape(label)}</span>")
 		if r.get("is_replica"):
 			badges.append("<span class='badge badge-alert'>Replica</span>")
@@ -2726,7 +2726,7 @@ def render_combined_app(collection_rows: list[dict], wishlist_rows: list[dict], 
 			if (item.is_issuer_only) badges.push("<span class='badge badge-muted'>Any coin</span>");
 		} else {
 			const missingYears = Array.isArray(item.missing_owned_years) ? item.missing_owned_years : [];
-			if (missingYears.length) badges.push(`<span class='badge badge-missing-owned' title='Owned, but currently not physically located'>Not found: ${escHtml(missingYears.join(', '))}</span>`);
+			if (missingYears.length) badges.push(`<span class='badge badge-missing-owned' title='Owned, but currently not physically located'>Not found: ${escHtml(item.missing_owned_year_label || missingYears.join(', '))}</span>`);
 			if (item.is_replica) badges.push("<span class='badge badge-alert'>Replica</span>");
 			if (item.is_on_transit) badges.push("<span class='badge badge-transit'>On transit</span>");
 			const hasDuplicateType = Boolean(item.duplicate_type) || qty > 1;
@@ -4533,6 +4533,8 @@ def main(args):
 				year_str = ""
 
 		qty = agg[tid]["quantity"]
+		missing_labels = MISSING_OWNED_COIN_YEARS.get(tid, {})
+		missing_years = sorted(set(years_greg) & missing_labels.keys())
 		# Search/sort years use the actual available years in the collection when present.
 		# If a row was added without per-issue years (for example some transit/replica rows),
 		# keep the Numista type range as a fallback. Display still uses the compact year_str above.
@@ -4583,7 +4585,8 @@ def main(args):
 			"years_raw_list": years_raw,
 			"years_greg_list": years_greg,
 			"year_qty_greg": {str(int(y)): int(c or 0) for y, c in (agg[tid].get("year_qty_greg") or {}).items() if isinstance(y, int)},
-			"missing_owned_years": sorted(set(years_greg) & MISSING_OWNED_COIN_YEARS.get(tid, set())),
+			"missing_owned_years": missing_years,
+			"missing_owned_year_label": ", ".join(missing_labels[year] for year in missing_years),
 			"duplicate_type": qty > 1,
 			"duplicate_year": bool(duplicate_years_greg or duplicate_years_raw),
 			"duplicate_years_raw_list": duplicate_years_raw,
