@@ -10,7 +10,7 @@ import requests
 import unicodedata
 import re
 import csv
-from datetime import datetime
+from datetime import datetime, timedelta
 from typing import Optional, List
 from plotly.offline.offline import get_plotlyjs
 def _norm_name(s: str) -> str:
@@ -1593,6 +1593,9 @@ def render_bar_rows(rows: list[dict], label_key: str = "label", value_key: str =
 def build_inline_plotly_loader() -> str:
 	return "<script>" + get_plotlyjs() + "</script>"
 def render_combined_app(collection_rows: list[dict], wishlist_rows: list[dict], out_html: str, collection_total_items: int, collection_total_types: int, wishlist_total_types: int, chile_date_runs: Optional[List[dict]] = None, uk_penny_date_runs: Optional[List[dict]] = None, collection_dates: Optional[dict] = None) -> None:
+	baseline_through = (collection_dates or {}).get("baseline_through")
+	baseline_cutoff = (datetime.fromisoformat(baseline_through).date() + timedelta(days=1)).isoformat() if baseline_through else ""
+
 	def mode_markup(rows: list[dict], prefix: str, title: str, total_items: int, total_types: int, *, include_stored: bool, default_sort: str):
 		sec_types = defaultdict(int)
 		sec_items = defaultdict(int)
@@ -1675,9 +1678,16 @@ def render_combined_app(collection_rows: list[dict], wishlist_rows: list[dict], 
 		html.append(f"<div class='fRight'><div class='rightTop compactStats'><div class='metrics' id='{prefix}-filterMetrics'></div><div class='metrics' id='{prefix}-countryCount'></div></div><div class='rightChips'><div id='{prefix}-activeChips' class='chips'></div></div><div class='rightStats'><div id='{prefix}-liveStats' class='live-stats'></div></div></div>")
 		html.append("</div>")
 		if prefix == "collection":
+			before_button = (
+				f"<button type='button' id='collection-addedBefore' data-through='{html_escape(baseline_through)}' "
+				f"data-cutoff='{html_escape(baseline_cutoff)}' title='Include coins already in the oldest snapshot'>"
+				f"Before {html_escape(baseline_cutoff)}</button>"
+				if baseline_cutoff else ""
+			)
 			html.append("<fieldset class='addedFilters'><legend>Date added</legend>"
 				"<label for='collection-addedFrom'>From <input type='date' id='collection-addedFrom'></label>"
 				"<label for='collection-addedTo'>To <input type='date' id='collection-addedTo'></label>"
+				f"{before_button}"
 				"<small>Dates reflect the first export or snapshot where the coins appeared.</small></fieldset>")
 		html.append("</div>")
 		html.append(f"<div id='{prefix}-stickyFilterBar' class='stickyFilterBar'></div>")
@@ -1762,6 +1772,9 @@ def render_combined_app(collection_rows: list[dict], wishlist_rows: list[dict], 
 			if additions:
 				details = ", ".join(f"{day} ({quantity})" for day, quantity in sorted(additions.items()))
 				html.append(f"<p class='metaRow additionDate' data-additions='{html_escape(json.dumps(additions))}' title='{html_escape(details)}'>Last added {html_escape(max(additions))}</p>")
+			baseline_quantity = r.get("addition_baseline_qty", 0)
+			if baseline_quantity and baseline_cutoff:
+				html.append(f"<p class='metaRow additionBaseline' data-quantity='{baseline_quantity}'>Before {html_escape(baseline_cutoff)} ({baseline_quantity})</p>")
 			html.append("</div></div>")
 		if currency_open: html.append("</div>")
 		if section_open: html.append("</div>")
@@ -2697,16 +2710,20 @@ def render_combined_app(collection_rows: list[dict], wishlist_rows: list[dict], 
 	const sizeEl = document.getElementById(prefix + '-sizeFilter');
 	const addedFromEl = document.getElementById(prefix + '-addedFrom');
 	const addedToEl = document.getElementById(prefix + '-addedTo');
+	const addedBeforeBtn = document.getElementById(prefix + '-addedBefore');
+	const baselineThrough = addedBeforeBtn?.dataset.through;
+	const baselineCutoff = addedBeforeBtn?.dataset.cutoff;
 	function resetAddedRange(){
 		if (addedFromEl) addedFromEl.value = '';
 		if (addedToEl) addedToEl.value = '';
 	}
-	function matchingAddedQuantity(dates, total){
+	function matchingAddedQuantity(dates, total, baselineQuantity = 0){
 		const from = addedFromEl?.value;
 		const to = addedToEl?.value;
 		if (!from && !to) return total;
+		const earlierQuantity = !from && to && baselineThrough && to >= baselineThrough ? baselineQuantity : 0;
 		return Object.entries(dates || {}).reduce((quantity, [day, count]) =>
-			(!from || day >= from) && (!to || day <= to) ? quantity + count : quantity, 0);
+			(!from || day >= from) && (!to || day <= to) ? quantity + count : quantity, earlierQuantity);
 	}
 	const shell = document.getElementById(prefix + '-mode');
 	const isMobile = window.matchMedia('(max-width: 700px)').matches;
@@ -2732,7 +2749,8 @@ def render_combined_app(collection_rows: list[dict], wishlist_rows: list[dict], 
 		const chips = getActiveFilterChips(state);
 		const from = addedFromEl?.value;
 		const to = addedToEl?.value;
-		if (from || to) chips.push({k:'added', t:`Added: ${from || 'any start'} to ${to || 'any end'}`});
+		if (!from && to && to === baselineThrough) chips.push({k:'added', t:`Added before ${baselineCutoff}`});
+		else if (from || to) chips.push({k:'added', t:`Added: ${from || 'any start'} to ${to || 'any end'}`});
 		const chipsHtml = chips.map(ch => `<span class="chip" data-k="${ch.k}">${ch.t}<button type="button" data-action="chip" aria-label="Remove ${ch.t}">×</button></span>`).join('');
 		stickyBarEl.classList.add('is-visible');
 		stickyBarEl.innerHTML = `<div class="stickyFilterMain"><span class="stickyFilterText"><b>${prefix === 'wishlist' ? 'Wishlist' : 'Collection'}</b> · Visible <b>${visibleCards}</b> types / <b>${shownItems}</b> items</span><span class="stickyFilterChips">${chipsHtml}</span></div><button type="button" data-action="clear">Clear</button>`;
@@ -2809,6 +2827,9 @@ def render_combined_app(collection_rows: list[dict], wishlist_rows: list[dict], 
 		if (addedDays.length){
 			const details = addedDays.map(day => `${day} (${item.addition_dates[day]})`).join(', ');
 			meta2.push(`<span title='${escHtml(details)}'>Last added ${escHtml(addedDays.at(-1))}</span>`);
+		}
+		if (item.addition_baseline_qty && baselineCutoff){
+			meta2.push(`Before ${escHtml(baselineCutoff)} (${escHtml(item.addition_baseline_qty)})`);
 		}
 		return `<div class='card' data-mode='${prefix}' data-continent='${escHtml(item.continent || 'Unknown')}' data-issuerroot='${escHtml(item.issuer_root || '')}' data-objtype='${escHtml(item.object_type || '')}' data-category='${escHtml(item.category || '')}' data-qty='${escHtml(item.qty || 0)}' data-facevalue='${escHtml(item.numeric_value || '')}' data-facesort='${escHtml(item.face_sort_value ?? item.numeric_value ?? '')}' data-title='${escHtml(titleLine)}' data-ref='${escHtml(item.km_y || '')}' data-typeid='${escHtml(item.type_id || '')}' data-issuerpath='${escHtml(item.issuer_path || '')}' data-currency='${escHtml(item.currency || '')}' data-yearstr='${escHtml(item.year_str || '')}' data-grade='${escHtml(item.grade_str || '')}' data-url='${escHtml(item.url || '')}' data-isissueronly='${item.is_issuer_only ? '1' : '0'}' data-duptype='${item.duplicate_type ? '1' : '0'}' data-dupyear='${item.duplicate_year ? '1' : '0'}' data-years='${escHtml(yearsAttr)}' data-yearsraw='${escHtml(yearsRawAttr)}' data-minyear='${escHtml(item.min_year || '')}' data-maxyear='${escHtml(item.max_year || '')}' data-sizemm='${escHtml(item.size_mm ?? '')}' data-weightg='${escHtml(item.weight_g ?? '')}' data-composition='${escHtml(item.composition ?? '')}' data-search='${escHtml(searchBlob)}'><div class='cardTop'><div></div><div class='cardBadges'>${buildMobileBadgeHtml(item)}</div></div><div class='imgs'>${imgs.join('')}</div><div class='cardMain'><div class='valueLine'><p class='valueTitle'>${mainHtml}${extraHtml}</p><div class='refText'>${escHtml(refLabel)}</div></div>${item.currency ? `<p class='subTitle' title='${escHtml(titleLine)}'>${escHtml(item.currency)}</p>` : ''}${meta1.length ? `<p class='metaRow'>${meta1.join(' · ')}</p>` : ''}${meta2.length ? `<p class='metaRow'>${meta2.join(' · ')}</p>` : ''}</div></div>`;
 	}
@@ -2948,6 +2969,7 @@ def render_combined_app(collection_rows: list[dict], wishlist_rows: list[dict], 
 		entries.forEach(entry => {
 			const dates = entry.el.querySelector('.additionDate')?.dataset.additions;
 			if (dates) entry.additionDates = JSON.parse(dates);
+			entry.additionBaselineQty = Number(entry.el.querySelector('.additionBaseline')?.dataset.quantity || 0);
 		});
 	}
 	let lastSortMode = null; let forcedTimelineYearRange = null; const sortCache = new Map();
@@ -3027,11 +3049,11 @@ def render_combined_app(collection_rows: list[dict], wishlist_rows: list[dict], 
 				const body = shell.querySelector(`.mobileLazyBody[data-secbody="${CSS.escape(headerEl.dataset.sec)}"]`);
 				if (!body || headerEl.classList.contains('hidden')) return;
 				const items = Array.isArray(body.__filteredItems) ? body.__filteredItems : [];
-				items.forEach(item => dataRows.push(rowFromItem(item, matchingAddedQuantity(item.addition_dates, item.qty))));
+				items.forEach(item => dataRows.push(rowFromItem(item, matchingAddedQuantity(item.addition_dates, item.qty, item.addition_baseline_qty))));
 			});
 		} else {
 			dataRows = entries.filter(entry => entry.visible).map(entry =>
-				rowFromDataset(entry.el.dataset, matchingAddedQuantity(entry.additionDates, entry.qty)));
+				rowFromDataset(entry.el.dataset, matchingAddedQuantity(entry.additionDates, entry.qty, entry.additionBaselineQty)));
 		}
 		const stamp = new Date().toISOString().slice(0,10);
 		downloadCsv(`numista_${prefix}_selected_${stamp}.csv`, [header, ...dataRows]);
@@ -3312,7 +3334,7 @@ def render_combined_app(collection_rows: list[dict], wishlist_rows: list[dict], 
 					const years = mobileItemYears(item);
 					const minYear = mobileItemMinYear(item);
 					const maxYear = mobileItemMaxYear(item);
-					const matchesAdded = (!addedFromEl?.value && !addedToEl?.value) || matchingAddedQuantity(item.addition_dates, item.qty) > 0;
+					const matchesAdded = (!addedFromEl?.value && !addedToEl?.value) || matchingAddedQuantity(item.addition_dates, item.qty, item.addition_baseline_qty) > 0;
 					return matchesAdded && mobileItemMatches(item, filters) && advancedQueryMatches(queryText, searchTargetFromMobileItem(item)) && matchesForcedTimelineRange(years, years.length > 0, minYear, maxYear);
 				});
 				body.__filteredItems = filteredItems;
@@ -3326,7 +3348,7 @@ def render_combined_app(collection_rows: list[dict], wishlist_rows: list[dict], 
 				filteredItems.forEach(item => {
 					visibleCards += 1;
 					if (item.is_issuer_only) shownIssuerOnly += 1;
-					else { shownTypes += 1; shownItems += matchingAddedQuantity(item.addition_dates, parseInt(item.qty || 0, 10) || 0); }
+					else { shownTypes += 1; shownItems += matchingAddedQuantity(item.addition_dates, parseInt(item.qty || 0, 10) || 0, item.addition_baseline_qty); }
 				});
 				if (!body.classList.contains('hidden') || body.dataset.rendered === '1') renderMobileSectionBody(body, secKey, filteredItems);
 			});
@@ -3346,7 +3368,7 @@ def render_combined_app(collection_rows: list[dict], wishlist_rows: list[dict], 
 			const okObj = (objT === 'ALL' || !objT || entry.objType === objT);
 			const okCat = (cat === 'ALL' || !cat || entry.category === cat);
 			const okTimelineYear = matchesForcedTimelineRange(entry.years, entry.hasExactYears, entry.minYear, entry.maxYear);
-			const addedQuantity = matchingAddedQuantity(entry.additionDates, entry.qty);
+			const addedQuantity = matchingAddedQuantity(entry.additionDates, entry.qty, entry.additionBaselineQty);
 			const matchesAdded = (!addedFromEl?.value && !addedToEl?.value) || addedQuantity > 0;
 			const visible = matchesAdded && okCont && okIssuer && okSearch && okObj && okCat && okTimelineYear;
 			entry.visible = visible;
@@ -3392,6 +3414,11 @@ def render_combined_app(collection_rows: list[dict], wishlist_rows: list[dict], 
 	if (sizeEl) sizeEl.addEventListener('input', debouncedApply);
 	if (addedFromEl) addedFromEl.addEventListener('change', applyFilters);
 	if (addedToEl) addedToEl.addEventListener('change', applyFilters);
+	if (addedBeforeBtn) addedBeforeBtn.addEventListener('click', () => {
+		addedFromEl.value = '';
+		addedToEl.value = baselineThrough;
+		applyFilters();
+	});
 	clearBtn.addEventListener('click', resetAllFilters);
 	if (exportCsvBtn) exportCsvBtn.addEventListener('click', exportCurrentCsv);
 	if (savedViewSel) savedViewSel.addEventListener('change', () => applySavedView(savedViewSel.value));
@@ -4359,6 +4386,7 @@ def main(args):
 	dates_path = Path(args.collection_csv).with_name("collection_dates.json")
 	collection_dates = json.loads(dates_path.read_text(encoding="utf-8")) if dates_path.is_file() else {}
 	added_by_type = collection_dates.get("added_by_type", {})
+	baseline_by_type = collection_dates.get("baseline_by_type", {})
 	# 0) Cargar colección local (sin requests)
 	# 0) Cargar colección local (sin requests)
 	if args.collection_source == "csv":
@@ -4648,6 +4676,7 @@ def main(args):
 			"missing_owned_years": missing_years,
 			"missing_owned_year_label": ", ".join(missing_labels[year] for year in missing_years),
 			"addition_dates": added_by_type.get(str(tid), {}),
+			"addition_baseline_qty": baseline_by_type.get(str(tid), 0),
 			"duplicate_type": qty > 1,
 			"duplicate_year": bool(duplicate_years_greg or duplicate_years_raw),
 			"duplicate_years_raw_list": duplicate_years_raw,
