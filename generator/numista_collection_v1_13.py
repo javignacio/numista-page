@@ -1592,7 +1592,7 @@ def render_bar_rows(rows: list[dict], label_key: str = "label", value_key: str =
 	return "".join(parts)
 def build_inline_plotly_loader() -> str:
 	return "<script>" + get_plotlyjs() + "</script>"
-def render_combined_app(collection_rows: list[dict], wishlist_rows: list[dict], out_html: str, collection_total_items: int, collection_total_types: int, wishlist_total_types: int, chile_date_runs: Optional[List[dict]] = None, uk_penny_date_runs: Optional[List[dict]] = None) -> None:
+def render_combined_app(collection_rows: list[dict], wishlist_rows: list[dict], out_html: str, collection_total_items: int, collection_total_types: int, wishlist_total_types: int, chile_date_runs: Optional[List[dict]] = None, uk_penny_date_runs: Optional[List[dict]] = None, collection_dates: Optional[dict] = None) -> None:
 	def mode_markup(rows: list[dict], prefix: str, title: str, total_items: int, total_types: int, *, include_stored: bool, default_sort: str):
 		sec_types = defaultdict(int)
 		sec_items = defaultdict(int)
@@ -1628,7 +1628,14 @@ def render_combined_app(collection_rows: list[dict], wishlist_rows: list[dict], 
 		issuer_only_count = sum(1 for r in rows if r.get('is_issuer_only'))
 		html = []
 		html.append(f"<section class='modeShell' id='{prefix}-mode' data-prefix='{prefix}'>")
-		html.append(f"<div class='modeHeader compactModeHeader'><h2>{html_escape(title)}</h2><p class='summary'>Total items: {total_items} &nbsp;|&nbsp; Total types: {total_types}</p></div>")
+		stamps = ""
+		if prefix == "collection":
+			dates = collection_dates or {}
+			for field, label in (("last_export", "Last update"), ("last_audit", "Last audit")):
+				if dates.get(field):
+					value = html_escape(dates[field])
+					stamps += f"<span class='collectionStamp'>{label} <time datetime='{value}'>{value}</time></span>"
+		html.append(f"<div class='modeHeader compactModeHeader'><h2>{html_escape(title)}</h2><p class='summary'>Total items: {total_items} &nbsp;|&nbsp; Total types: {total_types}{stamps}</p></div>")
 		html.append(f"<div class='mobileToolbar'><button id='{prefix}-mobileFilterToggle' type='button'>Filters</button><button id='{prefix}-mobileClearBtn' type='button'>Clear</button><span class='mobileResults' id='{prefix}-mobileResults'>0 shown</span></div>")
 		html.append(f"<div class='filters' id='{prefix}-filtersPanel'><div class='filtersGrid'>")
 		continent_opts = "".join(
@@ -1666,7 +1673,13 @@ def render_combined_app(collection_rows: list[dict], wishlist_rows: list[dict], 
 		html.append(f"<div class='fCell fView'><select id='{prefix}-viewModeSel' class='viewModeSel' title='View mode'><option value='grid'>Grid view</option><option value='list'>List view</option></select></div>")
 		html.append(f"<div class='fCell fExport'><button id='{prefix}-exportCsv' class='exportBtn primarySoft' type='button'>Export CSV</button></div>")
 		html.append(f"<div class='fRight'><div class='rightTop compactStats'><div class='metrics' id='{prefix}-filterMetrics'></div><div class='metrics' id='{prefix}-countryCount'></div></div><div class='rightChips'><div id='{prefix}-activeChips' class='chips'></div></div><div class='rightStats'><div id='{prefix}-liveStats' class='live-stats'></div></div></div>")
-		html.append("</div></div>")
+		html.append("</div>")
+		if prefix == "collection":
+			html.append("<fieldset class='addedFilters'><legend>Date added</legend>"
+				"<label for='collection-addedFrom'>From <input type='date' id='collection-addedFrom'></label>"
+				"<label for='collection-addedTo'>To <input type='date' id='collection-addedTo'></label>"
+				"<small>Dates reflect the first export or snapshot where the coins appeared.</small></fieldset>")
+		html.append("</div>")
 		html.append(f"<div id='{prefix}-stickyFilterBar' class='stickyFilterBar'></div>")
 		html.append(f"<div id='{prefix}-emptyState' class='emptyState'><h3>No coins match the current filters</h3><p>Try clearing one or more filters, or broaden the text search.</p><button id='{prefix}-emptyClearBtn' type='button'>Clear filters</button></div>")
 
@@ -1745,6 +1758,10 @@ def render_combined_app(collection_rows: list[dict], wishlist_rows: list[dict], 
 			if r.get('composition'): meta2.append(html_escape(r['composition']))
 			if meta1: html.append("<p class='metaRow'>" + " · ".join(meta1) + "</p>")
 			if meta2: html.append("<p class='metaRow'>" + " · ".join(meta2) + "</p>")
+			additions = r.get("addition_dates") or {}
+			if additions:
+				details = ", ".join(f"{day} ({quantity})" for day, quantity in sorted(additions.items()))
+				html.append(f"<p class='metaRow additionDate' data-additions='{html_escape(json.dumps(additions))}' title='{html_escape(details)}'>Last added {html_escape(max(additions))}</p>")
 			html.append("</div></div>")
 		if currency_open: html.append("</div>")
 		if section_open: html.append("</div>")
@@ -1790,6 +1807,12 @@ def render_combined_app(collection_rows: list[dict], wishlist_rows: list[dict], 
 	.kpiCard { background: var(--surface); border: 1px solid var(--border); border-radius:14px; padding:12px 14px; box-shadow: var(--shadow); }
 	.kpiLabel { font-size:12px; color:var(--muted); margin-bottom:6px; } .kpiValue { font-size:22px; font-weight:bold; } .kpiSub { font-size:12px; color:var(--muted); margin-top:4px; }
 	h2 { border-bottom:2px solid var(--accent); padding-bottom:6px; margin-top:18px; cursor:pointer; user-select:none; }.modeHeader h2{margin:0;cursor:default;}.compactModeHeader{display:flex;align-items:baseline;gap:14px;margin:6px 0 8px;min-width:0;}.compactModeHeader .summary{margin:0;font-size:13px;}.compactAnalyticsHeader{display:flex;align-items:center;gap:16px;margin:8px 0 12px;border-bottom:2px solid var(--accent);padding-bottom:8px;}.compactAnalyticsHeader h2{border:0;padding:0;margin:0;}.compactAnalyticsHeader .analyticsFilterBar{margin:0 0 0 auto;}
+	.collectionStamp { display:inline-block; font-size:12px; margin-left:12px; color:var(--muted); white-space:nowrap; }
+	.addedFilters { display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; border:0; border-top:1px solid var(--border); margin:10px 0 0; padding:4px 0 0; min-width:0; }
+	.addedFilters legend { font-size:12px; font-weight:650; }
+	.addedFilters label { display:flex; align-items:center; gap:5px; }
+	.addedFilters input { width:auto; max-width:100%; }
+	.addedFilters small { color:var(--muted); }
 	h2 .secCount { font-weight:normal; color:var(--muted); font-size:12px; margin-left:10px; } h2 .chev { font-weight:normal; color:#666; margin-right:8px; }
 	h3 { margin:12px 0 10px; color:#1f3f94; } .sectionBody { margin-top:8px; }
 	.grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(250px,1fr)); gap:16px; margin:12px 0 22px; max-width:100%; }
@@ -2672,6 +2695,19 @@ def render_combined_app(collection_rows: list[dict], wishlist_rows: list[dict], 
 	const visibleTypesEl = document.getElementById(prefix + '-kpiVisibleTypes');
 	const yearEl = document.getElementById(prefix + '-yearFilter');
 	const sizeEl = document.getElementById(prefix + '-sizeFilter');
+	const addedFromEl = document.getElementById(prefix + '-addedFrom');
+	const addedToEl = document.getElementById(prefix + '-addedTo');
+	function resetAddedRange(){
+		if (addedFromEl) addedFromEl.value = '';
+		if (addedToEl) addedToEl.value = '';
+	}
+	function matchingAddedQuantity(dates, total){
+		const from = addedFromEl?.value;
+		const to = addedToEl?.value;
+		if (!from && !to) return total;
+		return Object.entries(dates || {}).reduce((quantity, [day, count]) =>
+			(!from || day >= from) && (!to || day <= to) ? quantity + count : quantity, 0);
+	}
 	const shell = document.getElementById(prefix + '-mode');
 	const isMobile = window.matchMedia('(max-width: 700px)').matches;
 	function uniqSorted(arr){ return Array.from(new Set(arr)).sort((a,b)=>String(a).localeCompare(String(b))); }
@@ -2694,6 +2730,9 @@ def render_combined_app(collection_rows: list[dict], wishlist_rows: list[dict], 
 	function renderStickyBar(state, shownItems, shownTypes, visibleCards){
 		if (!stickyBarEl) return;
 		const chips = getActiveFilterChips(state);
+		const from = addedFromEl?.value;
+		const to = addedToEl?.value;
+		if (from || to) chips.push({k:'added', t:`Added: ${from || 'any start'} to ${to || 'any end'}`});
 		const chipsHtml = chips.map(ch => `<span class="chip" data-k="${ch.k}">${ch.t}<button type="button" data-action="chip" aria-label="Remove ${ch.t}">×</button></span>`).join('');
 		stickyBarEl.classList.add('is-visible');
 		stickyBarEl.innerHTML = `<div class="stickyFilterMain"><span class="stickyFilterText"><b>${prefix === 'wishlist' ? 'Wishlist' : 'Collection'}</b> · Visible <b>${visibleCards}</b> types / <b>${shownItems}</b> items</span><span class="stickyFilterChips">${chipsHtml}</span></div><button type="button" data-action="clear">Clear</button>`;
@@ -2711,7 +2750,7 @@ def render_combined_app(collection_rows: list[dict], wishlist_rows: list[dict], 
 		else if (value === 'ancient'){ coinSearchEl.value='year<=1500'; updateIssuerList(); }
 		lastSortMode = null; applyFilters(); if (savedViewSel) savedViewSel.value='';
 	}
-	function clearOneFilter(k){ if (k==='cont'){ contSel.value='ALL'; updateIssuerList(); return; } if (k==='countries'){ boxEl.querySelectorAll('input[type=checkbox]').forEach(cb => cb.checked=false); return; } if (k==='coinQ'){ coinSearchEl.value=''; return; } if (k==='objT'){ objTypeSel.value='ALL'; return; } if (k==='cat'){ catSel.value='ALL'; return; } if (k==='year' && yearEl){ yearEl.value=''; return; } if (k==='size' && sizeEl){ sizeEl.value=''; } }
+	function clearOneFilter(k){ if (k==='added'){ resetAddedRange(); return; } if (k==='cont'){ contSel.value='ALL'; updateIssuerList(); return; } if (k==='countries'){ boxEl.querySelectorAll('input[type=checkbox]').forEach(cb => cb.checked=false); return; } if (k==='coinQ'){ coinSearchEl.value=''; return; } if (k==='objT'){ objTypeSel.value='ALL'; return; } if (k==='cat'){ catSel.value='ALL'; return; } if (k==='year' && yearEl){ yearEl.value=''; return; } if (k==='size' && sizeEl){ sizeEl.value=''; } }
 
 	function escHtml(value){
 		return String(value ?? '').replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[s]));
@@ -2766,6 +2805,11 @@ def render_combined_app(collection_rows: list[dict], wishlist_rows: list[dict], 
 			if (Number.isFinite(num)) meta2.push(`${num} mm`);
 		}
 		if (item.composition) meta2.push(escHtml(item.composition));
+		const addedDays = Object.keys(item.addition_dates || {}).sort();
+		if (addedDays.length){
+			const details = addedDays.map(day => `${day} (${item.addition_dates[day]})`).join(', ');
+			meta2.push(`<span title='${escHtml(details)}'>Last added ${escHtml(addedDays.at(-1))}</span>`);
+		}
 		return `<div class='card' data-mode='${prefix}' data-continent='${escHtml(item.continent || 'Unknown')}' data-issuerroot='${escHtml(item.issuer_root || '')}' data-objtype='${escHtml(item.object_type || '')}' data-category='${escHtml(item.category || '')}' data-qty='${escHtml(item.qty || 0)}' data-facevalue='${escHtml(item.numeric_value || '')}' data-facesort='${escHtml(item.face_sort_value ?? item.numeric_value ?? '')}' data-title='${escHtml(titleLine)}' data-ref='${escHtml(item.km_y || '')}' data-typeid='${escHtml(item.type_id || '')}' data-issuerpath='${escHtml(item.issuer_path || '')}' data-currency='${escHtml(item.currency || '')}' data-yearstr='${escHtml(item.year_str || '')}' data-grade='${escHtml(item.grade_str || '')}' data-url='${escHtml(item.url || '')}' data-isissueronly='${item.is_issuer_only ? '1' : '0'}' data-duptype='${item.duplicate_type ? '1' : '0'}' data-dupyear='${item.duplicate_year ? '1' : '0'}' data-years='${escHtml(yearsAttr)}' data-yearsraw='${escHtml(yearsRawAttr)}' data-minyear='${escHtml(item.min_year || '')}' data-maxyear='${escHtml(item.max_year || '')}' data-sizemm='${escHtml(item.size_mm ?? '')}' data-weightg='${escHtml(item.weight_g ?? '')}' data-composition='${escHtml(item.composition ?? '')}' data-search='${escHtml(searchBlob)}'><div class='cardTop'><div></div><div class='cardBadges'>${buildMobileBadgeHtml(item)}</div></div><div class='imgs'>${imgs.join('')}</div><div class='cardMain'><div class='valueLine'><p class='valueTitle'>${mainHtml}${extraHtml}</p><div class='refText'>${escHtml(refLabel)}</div></div>${item.currency ? `<p class='subTitle' title='${escHtml(titleLine)}'>${escHtml(item.currency)}</p>` : ''}${meta1.length ? `<p class='metaRow'>${meta1.join(' · ')}</p>` : ''}${meta2.length ? `<p class='metaRow'>${meta2.join(' · ')}</p>` : ''}</div></div>`;
 	}
 	function mobileItemYears(item){
@@ -2900,11 +2944,17 @@ def render_combined_app(collection_rows: list[dict], wishlist_rows: list[dict], 
 	});
 	const entries = Array.from(shell.querySelectorAll('.card')).map(card => { const qty=parseInt(card.dataset.qty || '0', 10) || 0; const yearsGreg=(card.dataset.years || '').split(',').map(x=>parseInt(x,10)).filter(x=>!isNaN(x)); const yearsRaw=(card.dataset.yearsraw || '').split(',').map(x=>parseInt(x,10)).filter(x=>!isNaN(x)); const seenYears=new Set(); const years=yearsGreg.concat(yearsRaw).filter(y => !seenYears.has(y) && (seenYears.add(y), true)); const hasExactYears=years.length > 0; const minYear=parseInt(card.dataset.minyear || '',10); const maxYear=parseInt(card.dataset.maxyear || '',10); return { el:card, grid:card.closest('.grid'), haystackNorm:normText(card.dataset.search || ''), continent:card.dataset.continent || 'Unknown', issuerroot:card.dataset.issuerroot || '', qty, isIssuerOnly:card.dataset.isissueronly==='1', objType:card.dataset.objtype || '', category:card.dataset.category || '', faceValue:parseSortNumber(card.dataset.facesort || card.dataset.facevalue, 1e30), minYear:Number.isFinite(minYear) ? minYear : 999999, maxYear:Number.isFinite(maxYear) ? maxYear : 999999, years, hasExactYears, sizeMm:Number.parseFloat(card.dataset.sizemm || ''), weightG:Number.parseFloat(card.dataset.weightg || ''), composition:card.dataset.composition || '', refKey:parseRefRaw(card.dataset.ref || ''), titleSort:(card.dataset.title || '').toLowerCase(), orig:parseInt(card.dataset.orig || '0', 10) || 0, visible:true }; });
 	const gridEntries = new Map(grids.map(grid => [grid, entries.filter(e => e.grid === grid)]));
+	if (addedFromEl){
+		entries.forEach(entry => {
+			const dates = entry.el.querySelector('.additionDate')?.dataset.additions;
+			if (dates) entry.additionDates = JSON.parse(dates);
+		});
+	}
 	let lastSortMode = null; let forcedTimelineYearRange = null; const sortCache = new Map();
 	function compareEntries(a,b,mode){ if (mode==='face') return a.faceValue-b.faceValue || a.minYear-b.minYear || a.maxYear-b.maxYear || a.refKey.catRank-b.refKey.catRank || a.refKey.num-b.refKey.num || a.refKey.suffix.localeCompare(b.refKey.suffix) || a.orig-b.orig; if (mode==='date') return a.minYear-b.minYear || a.maxYear-b.maxYear || a.faceValue-b.faceValue || a.orig-b.orig; if (mode==='ref') return a.refKey.catRank-b.refKey.catRank || a.refKey.num-b.refKey.num || a.refKey.suffix.localeCompare(b.refKey.suffix) || a.orig-b.orig; if (mode==='type') return a.titleSort.localeCompare(b.titleSort) || a.orig-b.orig; return a.orig-b.orig; }
 	function applyGridOrder(mode){ if (lastSortMode === mode) return; grids.forEach(grid => { const cacheKey = grid.dataset.sortcachekey || (grid.dataset.sortcachekey = Math.random().toString(36).slice(2)); const mapKey = `${cacheKey}:${mode}`; let ordered = sortCache.get(mapKey); if (!ordered){ ordered = [...(gridEntries.get(grid) || [])].sort((a,b)=>compareEntries(a,b,mode)); sortCache.set(mapKey, ordered); } const frag=document.createDocumentFragment(); ordered.forEach(entry => frag.appendChild(entry.el)); grid.appendChild(frag); }); lastSortMode = mode; }
 	function updateIssuerList(){ const cont=contSel.value; const selectedSet=new Set(getSelectedIssuers()); const all = uniqSorted(Object.values(contMap).reduce((acc,v)=>acc.concat(v), [])); const list = (cont === 'ALL') ? all : uniqSorted(contMap[cont] || []); renderIssuerCheckboxes(list, selectedSet); applyFilters(); }
-	function resetAllFilters(){ forcedTimelineYearRange = null; contSel.value='ALL'; searchEl.value=''; coinSearchEl.value=''; objTypeSel.value='ALL'; catSel.value='ALL'; if (yearEl) yearEl.value=''; if (sizeEl) sizeEl.value=''; const defaultSort = sortSel.dataset.default || sortSel.value || 'none'; sortSel.value = defaultSort; renderIssuerCheckboxes(uniqSorted(Object.values(contMap).reduce((acc,v)=>acc.concat(v), [])), new Set()); lastSortMode = null; applyFilters(); }
+	function resetAllFilters(){ resetAddedRange(); forcedTimelineYearRange = null; contSel.value='ALL'; searchEl.value=''; coinSearchEl.value=''; objTypeSel.value='ALL'; catSel.value='ALL'; if (yearEl) yearEl.value=''; if (sizeEl) sizeEl.value=''; const defaultSort = sortSel.dataset.default || sortSel.value || 'none'; sortSel.value = defaultSort; renderIssuerCheckboxes(uniqSorted(Object.values(contMap).reduce((acc,v)=>acc.concat(v), [])), new Set()); lastSortMode = null; applyFilters(); }
 	function csvEscape(value){
 		const s = String(value ?? '');
 		return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
@@ -2935,7 +2985,7 @@ def render_combined_app(collection_rows: list[dict], wishlist_rows: list[dict], 
 		const base = greg.length ? greg : raw;
 		return Array.from(new Set(base.filter(v => Number.isInteger(v)))).sort((a,b) => a-b).join('; ');
 	}
-	function rowFromDataset(ds){
+	function rowFromDataset(ds, quantity = ds.qty){
 		return [
 			prefix,
 			ds.typeid || '',
@@ -2946,13 +2996,13 @@ def render_combined_app(collection_rows: list[dict], wishlist_rows: list[dict], 
 			ds.ref || '',
 			exportYearsFromDataset(ds),
 			ds.grade || '',
-			ds.qty || '',
+			quantity || '',
 			ds.objtype || '',
 			ds.category || '',
 			ds.url || ''
 		];
 	}
-	function rowFromItem(item){
+	function rowFromItem(item, quantity = item.qty){
 		return [
 			prefix,
 			item.type_id || '',
@@ -2963,7 +3013,7 @@ def render_combined_app(collection_rows: list[dict], wishlist_rows: list[dict], 
 			item.km_y || '',
 			exportYearsFromItem(item),
 			item.grade_str || '',
-			item.qty || '',
+			quantity || '',
 			item.object_type || '',
 			item.category || '',
 			item.url || ''
@@ -2977,10 +3027,11 @@ def render_combined_app(collection_rows: list[dict], wishlist_rows: list[dict], 
 				const body = shell.querySelector(`.mobileLazyBody[data-secbody="${CSS.escape(headerEl.dataset.sec)}"]`);
 				if (!body || headerEl.classList.contains('hidden')) return;
 				const items = Array.isArray(body.__filteredItems) ? body.__filteredItems : [];
-				items.forEach(item => dataRows.push(rowFromItem(item)));
+				items.forEach(item => dataRows.push(rowFromItem(item, matchingAddedQuantity(item.addition_dates, item.qty))));
 			});
 		} else {
-			dataRows = entries.filter(entry => entry.visible).map(entry => rowFromDataset(entry.el.dataset));
+			dataRows = entries.filter(entry => entry.visible).map(entry =>
+				rowFromDataset(entry.el.dataset, matchingAddedQuantity(entry.additionDates, entry.qty)));
 		}
 		const stamp = new Date().toISOString().slice(0,10);
 		downloadCsv(`numista_${prefix}_selected_${stamp}.csv`, [header, ...dataRows]);
@@ -3261,7 +3312,8 @@ def render_combined_app(collection_rows: list[dict], wishlist_rows: list[dict], 
 					const years = mobileItemYears(item);
 					const minYear = mobileItemMinYear(item);
 					const maxYear = mobileItemMaxYear(item);
-					return mobileItemMatches(item, filters) && advancedQueryMatches(queryText, searchTargetFromMobileItem(item)) && matchesForcedTimelineRange(years, years.length > 0, minYear, maxYear);
+					const matchesAdded = (!addedFromEl?.value && !addedToEl?.value) || matchingAddedQuantity(item.addition_dates, item.qty) > 0;
+					return matchesAdded && mobileItemMatches(item, filters) && advancedQueryMatches(queryText, searchTargetFromMobileItem(item)) && matchesForcedTimelineRange(years, years.length > 0, minYear, maxYear);
 				});
 				body.__filteredItems = filteredItems;
 				const hasVisible = filteredItems.length > 0;
@@ -3274,7 +3326,7 @@ def render_combined_app(collection_rows: list[dict], wishlist_rows: list[dict], 
 				filteredItems.forEach(item => {
 					visibleCards += 1;
 					if (item.is_issuer_only) shownIssuerOnly += 1;
-					else { shownTypes += 1; shownItems += (parseInt(item.qty || 0, 10) || 0); }
+					else { shownTypes += 1; shownItems += matchingAddedQuantity(item.addition_dates, parseInt(item.qty || 0, 10) || 0); }
 				});
 				if (!body.classList.contains('hidden') || body.dataset.rendered === '1') renderMobileSectionBody(body, secKey, filteredItems);
 			});
@@ -3294,13 +3346,15 @@ def render_combined_app(collection_rows: list[dict], wishlist_rows: list[dict], 
 			const okObj = (objT === 'ALL' || !objT || entry.objType === objT);
 			const okCat = (cat === 'ALL' || !cat || entry.category === cat);
 			const okTimelineYear = matchesForcedTimelineRange(entry.years, entry.hasExactYears, entry.minYear, entry.maxYear);
-			const visible = okCont && okIssuer && okSearch && okObj && okCat && okTimelineYear;
+			const addedQuantity = matchingAddedQuantity(entry.additionDates, entry.qty);
+			const matchesAdded = (!addedFromEl?.value && !addedToEl?.value) || addedQuantity > 0;
+			const visible = matchesAdded && okCont && okIssuer && okSearch && okObj && okCat && okTimelineYear;
 			entry.visible = visible;
 			entry.el.classList.toggle('hidden', !visible);
 			if (visible){
 				visibleCards += 1;
 				if (entry.isIssuerOnly) shownIssuerOnly += 1;
-				else { shownTypes += 1; shownItems += entry.qty; }
+				else { shownTypes += 1; shownItems += addedQuantity; }
 			}
 		});
 		applyGridOrder(sortSel.value || 'none');
@@ -3336,6 +3390,8 @@ def render_combined_app(collection_rows: list[dict], wishlist_rows: list[dict], 
 	coinSearchEl.addEventListener('input', () => { forcedTimelineYearRange = null; debouncedApply(); });
 	if (yearEl) yearEl.addEventListener('input', debouncedApply);
 	if (sizeEl) sizeEl.addEventListener('input', debouncedApply);
+	if (addedFromEl) addedFromEl.addEventListener('change', applyFilters);
+	if (addedToEl) addedToEl.addEventListener('change', applyFilters);
 	clearBtn.addEventListener('click', resetAllFilters);
 	if (exportCsvBtn) exportCsvBtn.addEventListener('click', exportCurrentCsv);
 	if (savedViewSel) savedViewSel.addEventListener('change', () => applySavedView(savedViewSel.value));
@@ -3353,6 +3409,7 @@ def render_combined_app(collection_rows: list[dict], wishlist_rows: list[dict], 
 	modeControllers[prefix] = { resetAllFilters, setSelectedIssuers, setSearchQuery, setTimelineYearRange, applyFilters };
 	if (prefix === 'collection'){
 	  function applyTimelineRangeOnly(start, end, query){
+		resetAddedRange();
 		const sYear = parseInt(start, 10);
 		const eYear = parseInt(end, 10);
 		if (!Number.isFinite(sYear) || !Number.isFinite(eYear)) return;
@@ -4299,6 +4356,9 @@ def write_portal_summary(
 
 
 def main(args):
+	dates_path = Path(args.collection_csv).with_name("collection_dates.json")
+	collection_dates = json.loads(dates_path.read_text(encoding="utf-8")) if dates_path.is_file() else {}
+	added_by_type = collection_dates.get("added_by_type", {})
 	# 0) Cargar colección local (sin requests)
 	# 0) Cargar colección local (sin requests)
 	if args.collection_source == "csv":
@@ -4448,7 +4508,7 @@ def main(args):
 			# No cache and user said no quota: keep empty dict (will fall back to type_stub)
 			types[tid] = {}
 	issuers_by_code = get_issuers_cached(API_KEY, lang="en")
-	wishlist_type_ids_raw = load_type_ids_from_numista_csv(WISHLIST_COLLECTION_CSV_PATH)
+	wishlist_type_ids_raw = load_type_ids_from_numista_csv(args.wishlist_csv)
 	wishlist_excluded_type_ids = set(COLLECTED_TYPE_IDS) | set(on_transit_type_ids_requested)
 	wishlist_type_ids = [tid for tid in wishlist_type_ids_raw if tid not in wishlist_excluded_type_ids]
 	print(f"[wishlist] CSV: {WISHLIST_COLLECTION_CSV_PATH} | loaded={len(wishlist_type_ids_raw)} | excluded already owned/on-transit={len(wishlist_type_ids_raw) - len(wishlist_type_ids)} | remaining={len(wishlist_type_ids)}")
@@ -4587,6 +4647,7 @@ def main(args):
 			"year_qty_greg": {str(int(y)): int(c or 0) for y, c in (agg[tid].get("year_qty_greg") or {}).items() if isinstance(y, int)},
 			"missing_owned_years": missing_years,
 			"missing_owned_year_label": ", ".join(missing_labels[year] for year in missing_years),
+			"addition_dates": added_by_type.get(str(tid), {}),
 			"duplicate_type": qty > 1,
 			"duplicate_year": bool(duplicate_years_greg or duplicate_years_raw),
 			"duplicate_years_raw_list": duplicate_years_raw,
@@ -4775,6 +4836,7 @@ def main(args):
 		wishlist_total_types=wishlist_coin_types,
 		chile_date_runs=chile_date_runs,
 		uk_penny_date_runs=uk_penny_date_runs,
+		collection_dates=collection_dates,
 	)
 	write_portal_summary(
 		out_path=args.summary_json,
@@ -4879,6 +4941,8 @@ def _parse_args():
 					help="Path to Numista collection export CSV")
 	ap.add_argument("--collection-json", default=COLLECTION_PATH,
 					help="Path to Numista API collection JSON (the structure this script uses)")
+	ap.add_argument("--wishlist-csv", default=WISHLIST_COLLECTION_CSV_PATH,
+					help="Path to Numista wishlist export CSV")
 	ap.add_argument("--write-collection-json-from-csv", action="store_true",
 					help="Build out/collection.json from the collection CSV and exit")
 	ap.add_argument("--chile-date-runs-csv", default=CHILE_DATE_RUNS_CSV_PATH,
