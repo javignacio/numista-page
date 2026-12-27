@@ -828,7 +828,6 @@ N# 2949,1,1963,1963,5 Centésimos,Chile,VF
 N# 2949,1,1963,1963,5 Centésimos,Chile,VF
 N# 2949,1,1963,1963,5 Centésimos,Chile,VF
 N# 2949,1,1964,1964,5 Centésimos,Chile,AU
-N# 2949,1,1965,1965,5 Centésimos,Chile,XF
 N# 2949,3,1965,1965,5 Centésimos,Chile,XF
 N# 2949,1,1965,1965,5 Centésimos,Chile,VF
 N# 2949,1,1965,1965,5 Centésimos,Chile,XF
@@ -1026,12 +1025,13 @@ N# 2843,5,2006,2006,5 Pesos,Chile,AU
 N# 2843,2,2007,2007,5 Pesos,Chile,AU
 N# 2843,1,2007,2007,5 Pesos,Chile,XF
 N# 2843,1,2007,2007,5 Pesos,Chile,VF
-N# 2843,1,2008,2008,5 Pesos,Chile,AU
+N# 2843,2,2008,2008,5 Pesos,Chile,AU
 N# 2843,3,2008,2008,5 Pesos,Chile,XF
 N# 2843,4,2009,2009,5 Pesos,Chile,XF
 N# 2843,1,2009,2009,5 Pesos,Chile,VF
 N# 2843,4,2010,2010,5 Pesos,Chile,XF
 N# 2843,5,2011,2011,5 Pesos,Chile,AU
+N# 2843,1,2011,2011,5 Pesos,Chile,XF
 N# 2843,5,2012,2012,5 Pesos,Chile,AU
 N# 2843,5,2013,2013,5 Pesos,Chile,AU
 N# 2843,1,2014,2014,5 Pesos,Chile,AU
@@ -1071,6 +1071,7 @@ N# 2756,4,1993,1993,10 Pesos,Chile,VF
 N# 2756,4,1994,1994,10 Pesos,Chile,VF
 N# 2756,4,1995,1995,10 Pesos,Chile,VF
 N# 2756,4,1996,1996,10 Pesos,Chile,VF
+N# 2756,1,1997,1997,10 Pesos,Chile,VF
 N# 2756,4,1997,1997,10 Pesos,Chile,VF
 N# 2756,4,1998,1998,10 Pesos,Chile,VF
 N# 2756,4,1999,1999,10 Pesos,Chile,VF
@@ -1102,23 +1103,32 @@ N# 2756,1,2019,2019,10 Pesos,Chile,AU
 N# 2756,1,2020,2020,10 Pesos,Chile,AU
 N# 2756,1,2020,2020,10 Pesos,Chile,AU
 N# 2756,1,2021,2021,10 Pesos,Chile,AU
+N# 2756,1,2022,2022,10 Pesos,Chile,AU
 N# 2756,3,2022,2022,10 Pesos,Chile,AU
 N# 2756,4,2023,2023,10 Pesos,Chile,AU
 N# 2756,1,2026,2026,10 Pesos,Chile,AU
-N# 2756,3,2026,2026,10 Pesos,Chile,AU
+N# 2756,5,2026,2026,10 Pesos,Chile,AU
 N# 2834,1,1981,1981,50 Pesos (non-magnetic),Chile,VF
+N# 2834,2,1981,1981,50 Pesos (non-magnetic),Chile,F
 N# 2834,1,1982,1982,50 Pesos (non-magnetic),Chile,XF
+N# 2834,1,1982,1982,50 Pesos (non-magnetic),Chile,VF
 N# 2834,2,1982,1982,50 Pesos (non-magnetic),Chile,VF
+N# 2834,1,1982,1982,50 Pesos (non-magnetic),Chile,F
 N# 2834,1,1985,1985,50 Pesos (non-magnetic),Chile,VF
 N# 2834,2,1986,1986,50 Pesos (non-magnetic),Chile,VF
 N# 2834,2,1987,1987,50 Pesos (non-magnetic),Chile,VF
 N# 2834,1,1988,1988,50 Pesos (non-magnetic),Chile,VF
+N# 2834,1,1988,1988,50 Pesos (non-magnetic),Chile,F
 N# 2834,1,1989,1989,50 Pesos (non-magnetic),Chile,VF
 N# 2834,1,1989,1989,50 Pesos (non-magnetic),Chile,VF
 N# 2834,1,1991,1991,50 Pesos (non-magnetic),Chile,VF
 N# 2834,1,1992,1992,50 Pesos (non-magnetic),Chile,VF
+N# 2834,2,1992,1992,50 Pesos (non-magnetic),Chile,VF
+N# 2834,2,1992,1992,50 Pesos (non-magnetic),Chile,F
 N# 2834,1,1993,1993,50 Pesos (non-magnetic),Chile,VF
 N# 2834,3,1993,1993,50 Pesos (non-magnetic),Chile,VF
+N# 2834,1,1994,1994,50 Pesos (non-magnetic),Chile,VF
+N# 2834,1,1994,1994,50 Pesos (non-magnetic),Chile,VF
 N# 2834,1,1994,1994,50 Pesos (non-magnetic),Chile,VF
 N# 2834,2,1995,1995,50 Pesos (non-magnetic),Chile,XF
 N# 2834,1,1996,1996,50 Pesos (non-magnetic),Chile,XF
@@ -1134,15 +1144,21 @@ N# 2834,1,2005,2005,50 Pesos (non-magnetic),Chile,XF
 N# 2834,1,2006,2006,50 Pesos (non-magnetic),Chile,XF
 N# 2834,1,2007,2007,50 Pesos (non-magnetic),Chile,XF
 N# 2834,3,2008,2008,50 Pesos (non-magnetic),Chile,XF
+N# 2834,2,2008,2008,50 Pesos (non-magnetic),Chile,VF
 N# 2834,1,2008,2008,50 Pesos (non-magnetic),Chile,XF
+N# 2834,1,2008,2008,50 Pesos (non-magnetic),Chile,VF
 N# 2834,6,2008,2008,50 Pesos (non-magnetic),Chile,XF
 N# 2834,1,2008,2008,50 Pesos (non-magnetic),Chile,VF
 N# 2834,1,2009,2009,50 Pesos (non-magnetic),Chile,XF
 N# 2834,2,2009,2009,50 Pesos (non-magnetic),Chile,XF
+N# 2834,1,2009,2009,50 Pesos (non-magnetic),Chile,VF
 N# 2834,1,2009,2009,50 Pesos (non-magnetic),Chile,AU
 N# 2834,1,2009,2009,50 Pesos (non-magnetic),Chile,XF
+N# 2834,1,2009,2009,50 Pesos (non-magnetic),Chile,VF
 N# 2834,1,2010,2010,50 Pesos (non-magnetic),Chile,XF
+N# 2834,1,2010,2010,50 Pesos (non-magnetic),Chile,VF
 N# 2834,1,2010,2010,50 Pesos (non-magnetic),Chile,XF
+N# 2834,1,2010,2010,50 Pesos (non-magnetic),Chile,VF
 N# 2834,1,2010,2010,50 Pesos (non-magnetic),Chile,XF
 N# 2834,1,2010,2010,50 Pesos (non-magnetic),Chile,VF
 N# 2834,1,2011,2011,50 Pesos (non-magnetic),Chile,XF
@@ -1210,9 +1226,12 @@ N# 2845,1,2018,2018,100 Pesos,Chile,VF
 N# 2845,1,2021,2021,100 Pesos,Chile,AU
 N# 2845,1,2021,2021,100 Pesos,Chile,XF
 N# 2845,1,2022,2022,100 Pesos,Chile,AU
+N# 2845,1,2022,2022,100 Pesos,Chile,AU
 N# 2845,1,2022,2022,100 Pesos,Chile,XF
 N# 2845,1,2023,2023,100 Pesos,Chile,AU
 N# 2845,2,2023,2023,100 Pesos,Chile,AU
+N# 2845,2,2023,2023,100 Pesos,Chile,AU
+N# 2845,1,2026,2026,100 Pesos,Chile,AU
 N# 2845,1,2026,2026,100 Pesos,Chile,AU
 N# 2845,2,2026,2026,100 Pesos,Chile,AU
 N# 474034,1,2025,2025,100 Pesos (100 Years of the Central Bank of Chile),Chile,AU
@@ -1220,14 +1239,19 @@ N# 474034,1,2025,2025,100 Pesos (100 Years of the Central Bank of Chile),Chile,A
 N# 474034,1,2025,2025,100 Pesos (100 Years of the Central Bank of Chile),Chile,AU
 N# 474034,1,2025,2025,100 Pesos (100 Years of the Central Bank of Chile),Chile,AU
 N# 474034,1,2025,2025,100 Pesos (100 Years of the Central Bank of Chile),Chile,AU
+N# 474034,1,2025,2025,100 Pesos (100 Years of the Central Bank of Chile),Chile,AU
 N# 2722,1,2000,2000,500 Pesos,Chile,XF
+N# 2722,1,2000,2000,500 Pesos,Chile,VF
 N# 2722,1,2001,2001,500 Pesos,Chile,XF
+N# 2722,1,2001,2001,500 Pesos,Chile,VF
 N# 2722,1,2002,2002,500 Pesos,Chile,XF
 N# 2722,1,2002,2002,500 Pesos,Chile,XF
+N# 2722,1,2002,2002,500 Pesos,Chile,VF
 N# 2722,1,2003,2003,500 Pesos,Chile,XF
 N# 2722,1,2008,2008,500 Pesos,Chile,XF
 N# 2722,1,2008,2008,500 Pesos,Chile,XF
 N# 2722,1,2008,2008,500 Pesos,Chile,XF
+N# 2722,1,2008,2008,500 Pesos,Chile,VF
 N# 2722,1,2010,2010,500 Pesos,Chile,XF
 N# 2722,1,2011,2011,500 Pesos,Chile,XF
 N# 2722,1,2012,2012,500 Pesos,Chile,AU
@@ -2472,8 +2496,8 @@ N# 1427,1,1979,1979,5 Øre,Norway,
 N# 1427,1,1980,1980,5 Øre,Norway,
 N# 1456,1,1949,1949,10 Øre,Norway,XF
 N# 1456,1,1949,1949,10 Øre,Norway,XF
+N# 3716,1,,,10 Øre (German Occupation Coinage),Norway,G
 N# 3716,1,1942,1942,10 Øre (German Occupation Coinage),Norway,VG
-N# 1435,1,,,10 Øre - Haakon VII,Norway,G
 N# 1435,1,1957,1957,10 Øre - Haakon VII,Norway,XF
 N# 1428,1,1960,1960,10 Øre - Olav V (Large letters),Norway,XF
 N# 1428,1,1961,1961,10 Øre - Olav V (Large letters),Norway,VF
